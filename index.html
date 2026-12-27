@@ -1,13 +1,22 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تحميل تطبيق أبو أحمد</title>
-<style>body{font-family:system-ui;background:#071a12;color:#fff;text-align:center;padding:24px}button{display:block;width:100%;max-width:420px;margin:16px auto;padding:18px;border:0;border-radius:16px;background:#0a7a42;color:#fff;font-size:20px;font-weight:700}small{color:#cfe8d8}</style>
-<h1>⚽ تطبيق أبو أحمد</h1><p>نتائج المباريات لحظة بلحظة وإشعارات الأهداف بالعربي</p>
-<button onclick="dl('kora-abu-ahmed-v20')">حمّل «كورة أبو أحمد»</button>
-<button onclick="dl('kora-live-abu-ahmed-v21')">حمّل «كورة لايف من أبو أحمد»</button>
-<p id="s"></p><small>لو ظهر تحذير التثبيت من مصادر غير معروفة، فعّل «السماح من هذا المصدر».</small>
+<title>تحميل تطبيق كورة أبو أحمد</title>
+<style>body{font-family:system-ui;background:#071a12;color:#fff;text-align:center;padding:24px}button{display:block;width:100%;max-width:420px;margin:16px auto;padding:18px;border:0;border-radius:16px;background:#0a7a42;color:#fff;font-size:20px;font-weight:700}button.alt{background:#123f2a}small{color:#cfe8d8}#counts{background:#0d2b1d;border:1px solid #1d5c3a;border-radius:16px;max-width:420px;margin:20px auto;padding:16px;font-size:18px;line-height:1.9}</style>
+<h1>⚽ كورة أبو أحمد</h1><p>نتائج المباريات لحظة بلحظة وإشعارات الأهداف بالعربي</p>
+<button onclick="dl('kora-abu-ahmed-v22')">حمّل «كورة أبو أحمد» — الأحدث</button>
+<button class="alt" onclick="dl('kora-live-abu-ahmed-v21')">حمّل «كورة لايف من أبو أحمد»</button>
+<p id="s"></p>
+<div id="counts">📊 بنجيب عدد التحميلات والفتحات…</div>
+<small>لو ظهر تحذير التثبيت من مصادر غير معروفة، فعّل «السماح من هذا المصدر».</small>
 <script>
+const NS='kora-abu-ahmed-app';
+async function cnt(kind){try{const r=await fetch('https://abacus.jasoncameron.dev/info/'+NS+'/'+kind);const j=await r.json();return Math.max(j.value||0,0);}catch(e){return null;}}
+async function showCounts(){const d=await cnt('downloads'),o=await cnt('opens');
+document.getElementById('counts').innerHTML=(d===null&&o===null)?'📊 العدّاد مش متاح دلوقتي':
+'📊 عدد التحميلات: <b>'+(d??0)+'</b><br>📱 عدد مرات فتح التطبيق: <b>'+(o??0)+'</b><br><small>أعداد بس، من غير أسماء أو بيانات أي حد</small>';}
+showCounts();
 async function dl(name){const s=document.getElementById('s');s.textContent='بيجهز التحميل…';
 let b='';for(let i=0;;i++){const r=await fetch(name+'/part'+String(i).padStart(2,'0')+'.b64');if(!r.ok)break;b+=(await r.text()).trim();}
 const bin=atob(b),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));a.download=name+'.apk';a.click();s.textContent='بدأ التحميل ✅';}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));a.download=name+'.apk';a.click();s.textContent='بدأ التحميل ✅';
+fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/downloads').then(()=>setTimeout(showCounts,800)).catch(()=>{});}
 </script></html>
